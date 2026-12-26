@@ -1,0 +1,46 @@
+{
+  "name": "omnitam",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "db:setup": "node --env-file-if-exists=.env src/cli/setup.ts",
+    "user:create": "node --env-file-if-exists=.env src/cli/user.ts",
+    "app:publish": "node --env-file-if-exists=.env src/cli/publish.ts",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env src/server/main.ts",
+    "dev:server": "node --env-file-if-exists=.env --watch src/server/main.ts",
+    "dev:web": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run",
+    "e2e": "node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.10",
+    "kysely": "^0.29.10",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

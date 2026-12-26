@@ -1,0 +1,14 @@
+# PostgreSQL for local development. The password comes from .env, which is never committed.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: omnitam
+      POSTGRES_DB: omnitam
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql
+volumes:
+  db:

@@ -1,0 +1,249 @@
+{
+  "formatVersion": 1,
+  "app": {
+    "id": "app_starter",
+    "key": "starter",
+    "label": {
+      "en": "My app",
+      "fr": "Mon application"
+    }
+  },
+  "languages": {
+    "default": "en",
+    "available": [
+      "en",
+      "fr"
+    ]
+  },
+  "lists": [
+    {
+      "id": "lst_sec",
+      "key": "sector",
+      "label": {
+        "en": "Sector",
+        "fr": "Secteur"
+      },
+      "options": [
+        {
+          "id": "opt_s1",
+          "code": "public",
+          "label": {
+            "en": "Public sector",
+            "fr": "Secteur public"
+          }
+        },
+        {
+          "id": "opt_s2",
+          "code": "industry",
+          "label": {
+            "en": "Industry",
+            "fr": "Industrie"
+          }
+        },
+        {
+          "id": "opt_s3",
+          "code": "services",
+          "label": {
+            "en": "Services",
+            "fr": "Services"
+          }
+        },
+        {
+          "id": "opt_s5",
+          "code": "health",
+          "label": {
+            "en": "Healthcare",
+            "fr": "Santé"
+          }
+        },
+        {
+          "id": "opt_s4",
+          "code": "other",
+          "label": {
+            "en": "Other",
+            "fr": "Autre"
+          }
+        }
+      ]
+    }
+  ],
+  "contentTypes": [
+    {
+      "id": "typ_c1",
+      "key": "customer",
+      "label": {
+        "en": "Customer",
+        "fr": "Client"
+      },
+      "labelPlural": {
+        "en": "Customers",
+        "fr": "Clients"
+      },
+      "storage": "managed",
+      "titleField": "fld_c1",
+      "fields": [
+        {
+          "id": "fld_c1",
+          "key": "name",
+          "label": {
+            "en": "Name",
+            "fr": "Nom"
+          },
+          "type": "text",
+          "required": true,
+          "unique": true
+        },
+        {
+          "id": "fld_c2",
+          "key": "sector",
+          "label": {
+            "en": "Sector",
+            "fr": "Secteur"
+          },
+          "type": "choice",
+          "list": "lst_sec"
+        },
+        {
+          "id": "fld_c3",
+          "key": "contact_email",
+          "label": {
+            "en": "Contact email",
+            "fr": "E-mail de contact"
+          },
+          "type": "email"
+        },
+        {
+          "id": "fld_c5",
+          "key": "since",
+          "label": {
+            "en": "Customer since",
+            "fr": "Client depuis"
+          },
+          "type": "date"
+        },
+        {
+          "id": "fld_c6",
+          "key": "active",
+          "label": {
+            "en": "Active",
+            "fr": "Actif"
+          },
+          "type": "yes_no",
+          "required": true,
+          "default": true
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "pag_clients",
+      "key": "customers",
+      "label": {
+        "en": "Customers",
+        "fr": "Clients"
+      },
+      "source": "typ_c1",
+      "blocks": [
+        {
+          "id": "blk_c1",
+          "type": "list",
+          "contentType": "typ_c1",
+          "columns": [
+            "fld_c1",
+            "fld_c2",
+            "fld_c5",
+            "fld_c6"
+          ],
+          "search": [
+            "fld_c1"
+          ],
+          "sort": [
+            [
+              "fld_c1",
+              "asc"
+            ]
+          ],
+          "opens": "pag_client",
+          "actions": [
+            "add"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pag_client",
+      "key": "customer",
+      "label": {
+        "en": "Customer",
+        "fr": "Client"
+      },
+      "source": "typ_c1",
+      "record": "typ_c1",
+      "blocks": [
+        {
+          "id": "blk_k1",
+          "type": "form",
+          "contentType": "typ_c1",
+          "inputs": [
+            "fld_c1",
+            "fld_c2",
+            "fld_c3",
+            "fld_c5",
+            "fld_c6"
+          ]
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "id": "mnu_5",
+      "label": {
+        "en": "Customers",
+        "fr": "Nos clients"
+      },
+      "page": "pag_clients",
+      "roles": "all",
+      "area": "side"
+    }
+  ],
+  "roles": [
+    {
+      "id": "rol_adm",
+      "key": "administrator",
+      "label": {
+        "en": "Administrator",
+        "fr": "Administrateur"
+      },
+      "origin": "template",
+      "buildApp": "publish",
+      "rights": {
+        "typ_c1": {
+          "can": [
+            "see",
+            "add",
+            "edit",
+            "delete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rol_con",
+      "key": "contributor",
+      "label": {
+        "en": "Contributor",
+        "fr": "Contributeur"
+      },
+      "buildApp": "none",
+      "rights": {
+        "typ_c1": {
+          "can": [
+            "see"
+          ]
+        }
+      }
+    }
+  ]
+}
